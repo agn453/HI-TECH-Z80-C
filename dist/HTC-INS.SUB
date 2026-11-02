@@ -35,9 +35,7 @@ set a:lib?????.lib [sys rw]
 set a:options. [sys rw]
 pip a:environ.=con:
 <HITECH=0:A:
-<^J
-<TMP=A:
-<^J
-<^Z
+<^JTMP=A:
+<^J^Z
 set a:environ. [sys rw]
 ; Done

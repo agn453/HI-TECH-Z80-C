@@ -35,6 +35,15 @@ int stat(register char * s, register struct stat * b)
     if (setfcb(&fc, s))
         return -1;      /* A device ! */
     setuid(fc.uid);
+    /* Compute file size reports a missing file only on CP/M 3, so ask
+       the directory first: on CP/M 2.2 stat() used to succeed (with size
+       0) for a file that does not exist. */
+    bdos(CPMSDMA, buf);
+    if ((bdos(CPMFFST, &fc) & 0xFF) > 3)
+    {
+        setuid(c);
+        return -1;
+    }
     if (!bdos(CPMCFS, &fc) || bdos(CPMVERS) < 0x30)
     {
         /* get size */

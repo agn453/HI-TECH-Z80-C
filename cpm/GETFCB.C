@@ -125,4 +125,5 @@ static void fc_parse(struct fcb *fc, char *name)
     while (cp < &fc->ft[3])
         *cp++ = c;
     fc->ex = fc->nr = 0;
+    fc->fil[0] = fc->fil[1] = 0;    /* s1 and s2: search first compares s2 */
 }

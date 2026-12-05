@@ -239,8 +239,7 @@ instruction:
 	ld	c,12		; Get CP/M version
 	call	entry
 	pop	ix
-	ld	a,h		; MP/M returns H = 1 (H = 0 on CP/M)
-	dec	a		; set Z bit if MP/M
+	dec	h		; set Z bit if MP/M (it returns H = 1)
 	ld	a,l		; A = version (flags unchanged)
 	pop	hl		; Restore BDOS result before checking version
 	jr	z,2f		; No return codes for MP/M

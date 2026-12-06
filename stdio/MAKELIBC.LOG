@@ -1,11 +1,11 @@
 
-10E>; Use librarian to place all modules in LIBC21.LIB
+10E>; Use librarian to place all modules in LIBC22.LIB
 10E>; NB: the ordering is important for resolving dependencies at link time
-10E>era LIBC21.lib
+10E>era LIBC22.lib
 No File
 10E>libr
 A:LIBR     COM  (User 0)
-libr> r LIBC21.lib	\
+libr> r LIBC22.lib	\
 libr> libcver.obj	\
 libr> start1.obj	\
 libr> getargs.obj	\
@@ -57,8 +57,8 @@ libr> rename.obj	\
 libr> creat.obj	\
 libr> time.obj 	\
 libr> convtime.obj	\
-libr> timezone.obj	\
 libr> mktime.obj	\
+libr> timezone.obj	\
 libr> isatty.obj	\
 libr> cleanup.obj	\
 libr> close.obj	\
@@ -108,6 +108,7 @@ libr> getsp.obj	\
 libr> index.obj	\
 libr> strchr.obj	\
 libr> qsort.obj	\
+libr> strdup.obj	\
 libr> malloc.obj	\
 libr> max.obj  	\
 libr> idiv.obj 	\
@@ -135,7 +136,6 @@ libr> strncmp.obj	\
 libr> strncpy.obj	\
 libr> strstr.obj	\
 libr> strnstr.obj	\
-libr> strdup.obj	\
 libr> stricmp.obj	\
 libr> stristr.obj	\
 libr> strnicmp.obj	\
@@ -166,8 +166,8 @@ libr> tolower.obj	\
 libr> toupper.obj	\
 libr> xtoi.obj
 
-10E>; Library LIBC21.LIB created
-10E>libr s LIBC21.lib
+10E>; Library LIBC22.LIB created
+10E>libr s LIBC22.lib
 A:LIBR     COM  (User 0)
 libcver.obj     D __libcver     
 start1.obj      D __argc_       U __getargs     D startup       
@@ -189,10 +189,10 @@ sprintf.obj     U __doprnt      D _sprintf      U cret          U csv
 doprnt.obj      U __ctype_      D __doprnt      U __pnum        U _atoi       
 		U _fputc        U _strlen       U brelop        U cret        
 		U csv           U indir         U ncsv          U wrelop      
-getenv.obj      U _bdos         D _environ      U _fclose       U _fgets      
-		U _fopen        D _getenv       U _memcpy       U _sbrk       
-		U _strcpy       U _strlen       U _strncmp      U cret        
-		U csv           U indir         U ncsv          U wrelop      
+getenv.obj      U _bdos         D _environ      U _fclose       U _fgetc      
+		U _fgets        U _fopen        D _getenv       U _memcpy     
+		U _sbrk         U _strcpy       U _strlen       U _strncmp    
+		U cret          U indir         U ncsv          U wrelop      
 gets.obj        U __iob         U _fgetc        D _fgets        D _gets       
 		U _strlen       U cret          U csv           U indir       
 		U ncsv          
@@ -309,10 +309,10 @@ time.obj        U _bdos         U _convtime     D _time         U cret
 convtime.obj    D _convtime     D _frmbcd       U asaladd       U asalmul     
 		U cret          U csv           U indir         U lmul        
 		U ncsv          
-timezone.obj    D _time_zone    
 mktime.obj      D _mktime       U _time_zone    U almul         U amod        
 		U asaladd       U cret          U indir         U ncsv        
 		U wrelop        
+timezone.obj    D _time_zone    
 isatty.obj      U __fcb         D _isatty       U amul          U cret        
 		U csv           U indir         U ncsv          
 cleanup.obj     D __cpm_clean   D __fcb         D __initrsx     D __putrno    
@@ -396,6 +396,8 @@ strchr.obj      D _strchr       U cret          U rcsv
 qsort.obj       U __swap        U _bmove        U _free         U _malloc     
 		D _qsort        U adiv          U cret          U indir       
 		U lmul          U ncsv          U wrelop        
+strdup.obj      U _malloc       U _strcpy       D _strdup       U _strlen     
+		U cret          U csv           U indir         U ncsv        
 malloc.obj      U _bmove        D _free         D _malloc       D _realloc    
 		U _sbrk         U adiv          U amul          U cret        
 		U csv           U indir         U ldiv          U lmul        
@@ -430,8 +432,6 @@ strncpy.obj     D _strncpy      U cret          U rcsv
 strstr.obj      D _strstr       U cret          U csv           U indir       
 		U ncsv          
 strnstr.obj     D _strnstr      U cret          U indir         U ncsv        
-strdup.obj      U _malloc       U _strcpy       D _strdup       U _strlen     
-		U cret          U csv           U indir         U ncsv        
 stricmp.obj     D _strcasecmp   
 stristr.obj     D _strcasestr   U _toupper      U cret          U csv         
 		U indir         U ncsv          

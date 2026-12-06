@@ -21,7 +21,6 @@ libr> puts.obj	\
 libr> fwrite.obj	\
 libr> getw.obj	\
 libr> putw.obj	\
-libr> close.obj	\
 libr> putchar.obj	\
 libr> perror.obj	\
 libr> fputc.obj	\
@@ -59,8 +58,8 @@ libr> rename.obj	\
 libr> creat.obj	\
 libr> time.obj	\
 libr> convtime.obj	\
-libr> timezone.obj	\
 libr> mktime.obj	\
+libr> timezone.obj	\
 libr> isatty.obj	\
 libr> cleanup.obj	\
 libr> close.obj	\
@@ -110,6 +109,7 @@ libr> getsp.obj	\
 libr> index.obj	\
 libr> strchr.obj	\
 libr> qsort.obj	\
+libr> strdup.obj	\
 libr> malloc.obj	\
 libr> max.obj	\
 libr> idiv.obj	\
@@ -137,7 +137,6 @@ libr> strncmp.obj	\
 libr> strncpy.obj	\
 libr> strstr.obj	\
 libr> strnstr.obj	\
-libr> strdup.obj	\
 libr> stricmp.obj	\
 libr> stristr.obj	\
 libr> strnicmp.obj	\
@@ -190,10 +189,10 @@ sprintf.obj     U __doprnt      D _sprintf      U cret          U csv
 doprnt.obj      U __ctype_      D __doprnt      U __pnum        U _atoi       
 		U _fputc        U _strlen       U brelop        U cret        
 		U csv           U indir         U ncsv          U wrelop      
-getenv.obj      U _bdos         D _environ      U _fclose       U _fgets      
-		U _fopen        D _getenv       U _memcpy       U _sbrk       
-		U _strcpy       U _strlen       U _strncmp      U cret        
-		U csv           U indir         U ncsv          U wrelop      
+getenv.obj      U _bdos         D _environ      U _fclose       U _fgetc      
+		U _fgets        U _fopen        D _getenv       U _memcpy     
+		U _sbrk         U _strcpy       U _strlen       U _strncmp    
+		U cret          U indir         U ncsv          U wrelop      
 gets.obj        U __iob         U _fgetc        D _fgets        D _gets       
 		U _strlen       U cret          U csv           U indir       
 		U ncsv          
@@ -206,9 +205,6 @@ getw.obj        U _fgetc        D _getw         U cret          U csv
 		U indir         U ncsv          U shal          
 putw.obj        U _fputc        D _putw         U cret          U csv         
 		U indir         U ncsv          U shar          
-close.obj       U __exact       U __fcb         U _bdos         D _close      
-		U _getuid       U _setuid       U amul          U brelop      
-		U cret          U csv           U indir         U ncsv        
 putchar.obj     U __iob         U _fgetc        U _fputc        D _getchar    
 		D _putchar      U cret          U csv           U indir       
 		U ncsv          
@@ -313,10 +309,10 @@ time.obj        U _bdos         U _convtime     D _time         U cret
 convtime.obj    D _convtime     D _frmbcd       U asaladd       U asalmul     
 		U cret          U csv           U indir         U lmul        
 		U ncsv          
-timezone.obj    D _time_zone    
 mktime.obj      D _mktime       U _time_zone    U almul         U amod        
 		U asaladd       U cret          U indir         U ncsv        
 		U wrelop        
+timezone.obj    D _time_zone    
 isatty.obj      U __fcb         D _isatty       U amul          U cret        
 		U csv           U indir         U ncsv          
 cleanup.obj     D __cpm_clean   D __fcb         D __initrsx     D __putrno    
@@ -400,6 +396,8 @@ strchr.obj      D _strchr       U cret          U rcsv
 qsort.obj       U __swap        U _bmove        U _free         U _malloc     
 		D _qsort        U adiv          U cret          U indir       
 		U lmul          U ncsv          U wrelop        
+strdup.obj      U _malloc       U _strcpy       D _strdup       U _strlen     
+		U cret          U csv           U indir         U ncsv        
 malloc.obj      U _bmove        D _free         D _malloc       D _realloc    
 		U _sbrk         U adiv          U amul          U cret        
 		U csv           U indir         U ldiv          U lmul        
@@ -434,8 +432,6 @@ strncpy.obj     D _strncpy      U cret          U rcsv
 strstr.obj      D _strstr       U cret          U csv           U indir       
 		U ncsv          
 strnstr.obj     D _strnstr      U cret          U indir         U ncsv        
-strdup.obj      U _malloc       U _strcpy       D _strdup       U _strlen     
-		U cret          U csv           U indir         U ncsv        
 stricmp.obj     D _strcasecmp   
 stristr.obj     D _strcasestr   U _toupper      U cret          U csv         
 		U indir         U ncsv          
@@ -489,176 +485,176 @@ Directory For Drive M:  User 10
     Name     Bytes   Recs   Attributes   Prot      Update          Create    
 ------------ ------ ------ ------------ ------ --------------  --------------
 
-ABORT    OBJ     4k      2 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ABS      OBJ     4k      1 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ALLSH    OBJ     4k      1 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ALRSH    OBJ     4k      1 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASALLSH  OBJ     4k      2 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASALRSH  OBJ     4k      2 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASAR     OBJ     4k      1 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASDIV    OBJ     4k      2 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASLADD   OBJ     4k      2 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASLAND   OBJ     4k      2 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASLL     OBJ     4k      1 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASLLRSH  OBJ     4k      2 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASLMUL   OBJ     4k      2 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASLOR    OBJ     4k      2 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASLR     OBJ     4k      1 Dir RW       None   02/06/26 08:48  02/06/26 08:48
-ASLSUB   OBJ     4k      2 Dir RW       None   02/06/26 08:49  02/06/26 08:49
-ASLXOR   OBJ     4k      2 Dir RW       None   02/06/26 08:49  02/06/26 08:49
-ASMOD    OBJ     4k      2 Dir RW       None   02/06/26 08:49  02/06/26 08:49
-ASMUL    OBJ     4k      1 Dir RW       None   02/06/26 08:49  02/06/26 08:49
-ASSERT   OBJ     4k      3 Dir RW       None   02/06/26 08:49  02/06/26 08:49
-ATOI     OBJ     4k      2 Dir RW       None   02/06/26 08:49  02/06/26 08:49
-ATOL     OBJ     4k      4 Dir RW       None   02/06/26 08:49  02/06/26 08:49
-BDOS     OBJ     4k      4 Dir RW       None   02/06/26 08:49  02/06/26 08:49
-BIOS     OBJ     4k      5 Dir RW       None   02/06/26 08:49  02/06/26 08:49
-BITFIELD OBJ     4k      2 Dir RW       None   02/06/26 08:50  02/06/26 08:50
-BLKCLR   OBJ     4k      1 Dir RW       None   02/06/26 08:50  02/06/26 08:50
-BLKCPY   OBJ     4k      2 Dir RW       None   02/06/26 08:50  02/06/26 08:50
-BMOVE    OBJ     4k      1 Dir RW       None   02/06/26 08:50  02/06/26 08:50
-BRELOP   OBJ     4k      1 Dir RW       None   02/06/26 08:50  02/06/26 08:50
-BUF      OBJ     4k      3 Dir RW       None   02/06/26 08:50  02/06/26 08:50
-CALLOC   OBJ     4k      4 Dir RW       None   02/06/26 08:50  02/06/26 08:50
-CGETS    OBJ     4k      3 Dir RW       None   02/06/26 08:50  02/06/26 08:50
-CHMOD    OBJ     4k      4 Dir RW       None   02/06/26 08:50  02/06/26 08:50
-CLEANUP  OBJ     4k      7 Dir RW       None   02/06/26 08:51  02/06/26 08:51
-CLOSE    OBJ     4k      5 Dir RW       None   02/06/26 08:51  02/06/26 08:51
-CONVTIME OBJ     4k      5 Dir RW       None   02/06/26 08:51  02/06/26 08:51
-CPUTS    OBJ     4k      2 Dir RW       None   02/06/26 08:51  02/06/26 08:51
-CREAT    OBJ     4k      6 Dir RW       None   02/06/26 08:51  02/06/26 08:51
-CSV      OBJ     4k      2 Dir RW       None   02/06/26 08:52  02/06/26 08:52
-CTIME    OBJ     4k     17 Dir RW       None   02/06/26 08:52  02/06/26 08:52
-CTYPE    OBJ     4k      2 Dir RW       None   02/06/26 08:52  02/06/26 08:52
-CTYPE_   OBJ     4k      2 Dir RW       None   02/06/26 08:52  02/06/26 08:52
-DOPRNT   OBJ     4k     17 Dir RW       None   02/06/26 08:53  02/06/26 08:53
-DOSCAN   OBJ     4k     23 Dir RW       None   02/06/26 08:53  02/06/26 08:53
-DUP      OBJ     4k      3 Dir RW       None   02/06/26 08:54  02/06/26 08:54
-EXEC     OBJ     4k     22 Dir RW       None   02/06/26 08:54  02/06/26 08:54
-EXECL    OBJ     4k      9 Dir RW       None   02/06/26 08:54  02/06/26 08:54
-EXIT     OBJ     4k      2 Dir RW       None   02/06/26 08:54  02/06/26 08:54
-FAKECLEA OBJ     4k      1 Dir RW       None   02/06/26 08:54  02/06/26 08:54
-FAKECPCL OBJ     4k      1 Dir RW       None   02/06/26 08:54  02/06/26 08:54
-FCBNAME  OBJ     4k     12 Dir RW       None   02/06/26 08:55  02/06/26 08:55
-FCLOSE   OBJ     4k      3 Dir RW       None   02/06/26 08:55  02/06/26 08:55
-FFLUSH   OBJ     4k      4 Dir RW       None   02/06/26 08:55  02/06/26 08:55
-FGETC    OBJ     4k      4 Dir RW       None   02/06/26 08:55  02/06/26 08:55
-FILBUF   OBJ     4k      6 Dir RW       None   02/06/26 08:56  02/06/26 08:56
-FLSBUF   OBJ     4k      5 Dir RW       None   02/06/26 08:56  02/06/26 08:56
-FOPEN    OBJ     4k      3 Dir RW       None   02/06/26 08:56  02/06/26 08:56
-FPRINTF  OBJ     4k      2 Dir RW       None   02/06/26 08:56  02/06/26 08:56
-FPUTC    OBJ     4k      5 Dir RW       None   02/06/26 08:56  02/06/26 08:56
-FREAD    OBJ     4k      6 Dir RW       None   02/06/26 08:57  02/06/26 08:57
-FRELOP   OBJ     4k      2 Dir RW       None   02/06/26 08:57  02/06/26 08:57
-FREOPEN  OBJ     4k      9 Dir RW       None   02/06/26 08:57  02/06/26 08:57
-FSCANF   OBJ     4k      2 Dir RW       None   02/06/26 08:57  02/06/26 08:57
-FSEEK    OBJ     4k     11 Dir RW       None   02/06/26 08:58  02/06/26 08:58
-FWRITE   OBJ     4k      7 Dir RW       None   02/06/26 08:58  02/06/26 08:58
-GETARGS  OBJ     8k     37 Dir RW       None   02/06/26 08:59  02/06/26 08:59
-GETCH    OBJ     4k      5 Dir RW       None   02/06/26 08:59  02/06/26 08:59
-GETENV   OBJ     4k     14 Dir RW       None   02/06/26 09:00  02/06/26 09:00
-GETFCB   OBJ     4k     16 Dir RW       None   02/06/26 09:00  02/06/26 09:00
-GETS     OBJ     4k      4 Dir RW       None   02/06/26 09:00  02/06/26 09:00
-GETSP    OBJ     4k      1 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-GETUID   OBJ     4k      2 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-GETW     OBJ     4k      3 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-IDIV     OBJ     4k      4 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-IMUL     OBJ     4k      2 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-INDEX    OBJ     4k      2 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-INOUT    OBJ     4k      2 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-IREGSET  OBJ     4k      1 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-ISALPHA  OBJ     4k      2 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-ISATTY   OBJ     4k      3 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-ISDIGIT  OBJ     4k      1 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-ISLOWER  OBJ     4k      1 Dir RW       None   02/06/26 09:01  02/06/26 09:01
-ISSPACE  OBJ     4k      1 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-ISUPPER  OBJ     4k      1 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LADD     OBJ     4k      1 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LAND     OBJ     4k      1 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LDIV     OBJ     4k      7 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LIBCVER  OBJ     4k      1 Dir RW       None   02/06/26 09:15  02/06/26 09:15
-LINC     OBJ     4k      2 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LLRSH    OBJ     4k      1 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LMUL     OBJ     4k      2 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LONGJMP  OBJ     4k      2 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LOR      OBJ     4k      1 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LRELOP   OBJ     4k      2 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LSUB     OBJ     4k      1 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-LXOR     OBJ     4k      1 Dir RW       None   02/06/26 09:02  02/06/26 09:02
-MALLOC   OBJ     4k     14 Dir RW       None   02/06/26 09:03  02/06/26 09:03
-MAX      OBJ     4k      1 Dir RW       None   02/06/26 09:03  02/06/26 09:03
-MEMCMP   OBJ     4k      2 Dir RW       None   02/06/26 09:03  02/06/26 09:03
-MEMCPY   OBJ     4k      2 Dir RW       None   02/06/26 09:03  02/06/26 09:03
-MEMSET   OBJ     4k      2 Dir RW       None   02/06/26 09:03  02/06/26 09:03
-MKTIME   OBJ     4k     10 Dir RW       None   02/06/26 09:04  02/06/26 09:04
-OPEN     OBJ     4k     11 Dir RW       None   02/06/26 09:04  02/06/26 09:04
-PERROR   OBJ     4k      5 Dir RW       None   02/06/26 09:04  02/06/26 09:04
-PNUM     OBJ     4k      7 Dir RW       None   02/06/26 09:04  02/06/26 09:04
-PRINTF   OBJ     4k      2 Dir RW       None   02/06/26 09:05  02/06/26 09:05
-PUTCHAR  OBJ     4k      3 Dir RW       None   02/06/26 09:05  02/06/26 09:05
-PUTS     OBJ     4k      3 Dir RW       None   02/06/26 09:05  02/06/26 09:05
-PUTW     OBJ     4k      3 Dir RW       None   02/06/26 09:05  02/06/26 09:05
-QSORT    OBJ     4k     10 Dir RW       None   02/06/26 09:06  02/06/26 09:06
-RAND     OBJ     4k      3 Dir RW       None   02/06/26 09:06  02/06/26 09:06
-RCSV     OBJ     4k      1 Dir RW       None   02/06/26 09:06  02/06/26 09:06
-READ     OBJ     4k     15 Dir RW       None   02/06/26 09:06  02/06/26 09:06
-REMOVE   OBJ     4k      2 Dir RW       None   02/06/26 09:06  02/06/26 09:06
-RENAME   OBJ     4k      3 Dir RW       None   02/06/26 09:07  02/06/26 09:07
-REWIND   OBJ     4k      2 Dir RW       None   02/06/26 09:07  02/06/26 09:07
-RINDEX   OBJ     4k      2 Dir RW       None   02/06/26 09:07  02/06/26 09:07
-SBRK     OBJ     4k      3 Dir RW       None   02/06/26 09:07  02/06/26 09:07
-SCANF    OBJ     4k      2 Dir RW       None   02/06/26 09:07  02/06/26 09:07
-SEEK     OBJ     4k      5 Dir RW       None   02/06/26 09:07  02/06/26 09:07
-SETBUF   OBJ     4k      6 Dir RW       None   02/06/26 09:08  02/06/26 09:08
-SHAR     OBJ     4k      1 Dir RW       None   02/06/26 09:08  02/06/26 09:08
-SHLL     OBJ     4k      1 Dir RW       None   02/06/26 09:08  02/06/26 09:08
-SHLR     OBJ     4k      1 Dir RW       None   02/06/26 09:08  02/06/26 09:08
-SIGNAL   OBJ     4k      4 Dir RW       None   02/06/26 09:08  02/06/26 09:08
-SPRINTF  OBJ     4k      3 Dir RW       None   02/06/26 09:08  02/06/26 09:08
-SRAND    OBJ     4k      1 Dir RW       None   02/06/26 09:08  02/06/26 09:08
-SRAND1   OBJ     4k      3 Dir RW       None   02/06/26 09:08  02/06/26 09:08
-SSCANF   OBJ     4k      2 Dir RW       None   02/06/26 09:09  02/06/26 09:09
-START1   OBJ     4k      2 Dir RW       None   02/06/26 09:09  02/06/26 09:09
-START2   OBJ     4k      2 Dir RW       None   02/06/26 09:09  02/06/26 09:09
-STAT     OBJ     4k     10 Dir RW       None   02/06/26 09:09  02/06/26 09:09
-STDCLEAN OBJ     4k      4 Dir RW       None   02/06/26 09:09  02/06/26 09:09
-STRCAT   OBJ     4k      1 Dir RW       None   02/06/26 09:09  02/06/26 09:09
-STRCHR   OBJ     4k      1 Dir RW       None   02/06/26 09:09  02/06/26 09:09
-STRCMP   OBJ     4k      1 Dir RW       None   02/06/26 09:10  02/06/26 09:10
-STRCPY   OBJ     4k      1 Dir RW       None   02/06/26 09:10  02/06/26 09:10
-STRDUP   OBJ     4k      3 Dir RW       None   02/06/26 09:10  02/06/26 09:10
-STRFTIME OBJ     4k     31 Dir RW       None   02/06/26 09:11  02/06/26 09:11
-STRICMP  OBJ     4k      1 Dir RW       None   02/06/26 09:11  02/06/26 09:11
-STRISTR  OBJ     4k      3 Dir RW       None   02/06/26 09:11  02/06/26 09:11
-STRLEN   OBJ     4k      1 Dir RW       None   02/06/26 09:11  02/06/26 09:11
-STRNCAT  OBJ     4k      2 Dir RW       None   02/06/26 09:11  02/06/26 09:11
-STRNCMP  OBJ     4k      2 Dir RW       None   02/06/26 09:11  02/06/26 09:11
-STRNCPY  OBJ     4k      2 Dir RW       None   02/06/26 09:11  02/06/26 09:11
-STRNICMP OBJ     4k      3 Dir RW       None   02/06/26 09:11  02/06/26 09:11
-STRNISTR OBJ     4k      4 Dir RW       None   02/06/26 09:11  02/06/26 09:11
-STRNSTR  OBJ     4k      4 Dir RW       None   02/06/26 09:12  02/06/26 09:12
-STRRCHR  OBJ     4k      1 Dir RW       None   02/06/26 09:12  02/06/26 09:12
-STRSTR   OBJ     4k      3 Dir RW       None   02/06/26 09:12  02/06/26 09:12
-STRTOK   OBJ     4k      4 Dir RW       None   02/06/26 09:12  02/06/26 09:12
-SWAP     OBJ     4k      2 Dir RW       None   02/06/26 09:12  02/06/26 09:12
-SYS_ERR  OBJ     4k      6 Dir RW       None   02/06/26 09:12  02/06/26 09:12
-TIME     OBJ     4k      3 Dir RW       None   02/06/26 09:13  02/06/26 09:13
-TIMEZONE OBJ     4k      1 Dir RW       None   02/06/26 09:13  02/06/26 09:13
-TOLOWER  OBJ     4k      1 Dir RW       None   02/06/26 09:13  02/06/26 09:13
-TOUPPER  OBJ     4k      1 Dir RW       None   02/06/26 09:13  02/06/26 09:13
-UNGETC   OBJ     4k      3 Dir RW       None   02/06/26 09:13  02/06/26 09:13
-UNLINK   OBJ     4k      4 Dir RW       None   02/06/26 09:13  02/06/26 09:13
-WRELOP   OBJ     4k      1 Dir RW       None   02/06/26 09:13  02/06/26 09:13
-WRITE    OBJ     4k     14 Dir RW       None   02/06/26 09:14  02/06/26 09:14
-XTOI     OBJ     4k      2 Dir RW       None   02/06/26 09:14  02/06/26 09:14
-ZC280CPM OBJ     4k      9 Dir RW       None   02/06/26 09:14  02/06/26 09:14
-ZD280CPM OBJ     4k      3 Dir RW       None   02/06/26 09:14  02/06/26 09:14
-ZN280CPM OBJ     4k     10 Dir RW       None   02/06/26 09:14  02/06/26 09:14
-ZR280CPM OBJ     4k     11 Dir RW       None   02/06/26 09:14  02/06/26 09:14
-_EXIT    OBJ     4k      2 Dir RW       None   02/06/26 08:54  02/06/26 08:54
+ABORT    OBJ     4k      2 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ABS      OBJ     4k      1 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ALLSH    OBJ     4k      1 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ALRSH    OBJ     4k      1 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASALLSH  OBJ     4k      2 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASALRSH  OBJ     4k      2 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASAR     OBJ     4k      1 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASDIV    OBJ     4k      2 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASLADD   OBJ     4k      2 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASLAND   OBJ     4k      2 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASLL     OBJ     4k      1 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASLLRSH  OBJ     4k      2 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASLMUL   OBJ     4k      2 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASLOR    OBJ     4k      2 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASLR     OBJ     4k      1 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASLSUB   OBJ     4k      2 Dir RW       None   06/12/26 14:30  06/12/26 14:30
+ASLXOR   OBJ     4k      2 Dir RW       None   06/12/26 14:31  06/12/26 14:31
+ASMOD    OBJ     4k      2 Dir RW       None   06/12/26 14:31  06/12/26 14:31
+ASMUL    OBJ     4k      1 Dir RW       None   06/12/26 14:31  06/12/26 14:31
+ASSERT   OBJ     4k      3 Dir RW       None   06/12/26 14:31  06/12/26 14:31
+ATOI     OBJ     4k      2 Dir RW       None   06/12/26 14:31  06/12/26 14:31
+ATOL     OBJ     4k      4 Dir RW       None   06/12/26 14:31  06/12/26 14:31
+BDOS     OBJ     4k      4 Dir RW       None   06/12/26 14:31  06/12/26 14:31
+BIOS     OBJ     4k      5 Dir RW       None   06/12/26 14:31  06/12/26 14:31
+BITFIELD OBJ     4k      2 Dir RW       None   06/12/26 14:31  06/12/26 14:31
+BLKCLR   OBJ     4k      1 Dir RW       None   06/12/26 14:31  06/12/26 14:31
+BLKCPY   OBJ     4k      2 Dir RW       None   06/12/26 14:32  06/12/26 14:32
+BMOVE    OBJ     4k      1 Dir RW       None   06/12/26 14:32  06/12/26 14:32
+BRELOP   OBJ     4k      1 Dir RW       None   06/12/26 14:32  06/12/26 14:32
+BUF      OBJ     4k      3 Dir RW       None   06/12/26 14:32  06/12/26 14:32
+CALLOC   OBJ     4k      4 Dir RW       None   06/12/26 14:32  06/12/26 14:32
+CGETS    OBJ     4k      3 Dir RW       None   06/12/26 14:32  06/12/26 14:32
+CHMOD    OBJ     4k      4 Dir RW       None   06/12/26 14:32  06/12/26 14:32
+CLEANUP  OBJ     4k      7 Dir RW       None   06/12/26 14:33  06/12/26 14:33
+CLOSE    OBJ     4k      5 Dir RW       None   06/12/26 14:33  06/12/26 14:33
+CONVTIME OBJ     4k      5 Dir RW       None   06/12/26 14:33  06/12/26 14:33
+CPUTS    OBJ     4k      2 Dir RW       None   06/12/26 14:33  06/12/26 14:33
+CREAT    OBJ     4k      6 Dir RW       None   06/12/26 14:33  06/12/26 14:33
+CSV      OBJ     4k      2 Dir RW       None   06/12/26 14:33  06/12/26 14:33
+CTIME    OBJ     4k     17 Dir RW       None   06/12/26 14:34  06/12/26 14:34
+CTYPE    OBJ     4k      2 Dir RW       None   06/12/26 14:34  06/12/26 14:34
+CTYPE_   OBJ     4k      2 Dir RW       None   06/12/26 14:34  06/12/26 14:34
+DOPRNT   OBJ     4k     17 Dir RW       None   06/12/26 14:35  06/12/26 14:35
+DOSCAN   OBJ     4k     23 Dir RW       None   06/12/26 14:35  06/12/26 14:35
+DUP      OBJ     4k      3 Dir RW       None   06/12/26 14:35  06/12/26 14:35
+EXEC     OBJ     4k     22 Dir RW       None   06/12/26 14:36  06/12/26 14:36
+EXECL    OBJ     4k      9 Dir RW       None   06/12/26 14:36  06/12/26 14:36
+EXIT     OBJ     4k      2 Dir RW       None   06/12/26 14:36  06/12/26 14:36
+FAKECLEA OBJ     4k      1 Dir RW       None   06/12/26 14:36  06/12/26 14:36
+FAKECPCL OBJ     4k      1 Dir RW       None   06/12/26 14:36  06/12/26 14:36
+FCBNAME  OBJ     4k     12 Dir RW       None   06/12/26 14:36  06/12/26 14:36
+FCLOSE   OBJ     4k      3 Dir RW       None   06/12/26 14:37  06/12/26 14:37
+FFLUSH   OBJ     4k      4 Dir RW       None   06/12/26 14:37  06/12/26 14:37
+FGETC    OBJ     4k      4 Dir RW       None   06/12/26 14:37  06/12/26 14:37
+FILBUF   OBJ     4k      6 Dir RW       None   06/12/26 14:37  06/12/26 14:37
+FLSBUF   OBJ     4k      5 Dir RW       None   06/12/26 14:37  06/12/26 14:37
+FOPEN    OBJ     4k      3 Dir RW       None   06/12/26 14:38  06/12/26 14:38
+FPRINTF  OBJ     4k      2 Dir RW       None   06/12/26 14:38  06/12/26 14:38
+FPUTC    OBJ     4k      5 Dir RW       None   06/12/26 14:38  06/12/26 14:38
+FREAD    OBJ     4k      6 Dir RW       None   06/12/26 14:38  06/12/26 14:38
+FRELOP   OBJ     4k      2 Dir RW       None   06/12/26 14:38  06/12/26 14:38
+FREOPEN  OBJ     4k      9 Dir RW       None   06/12/26 14:39  06/12/26 14:39
+FSCANF   OBJ     4k      2 Dir RW       None   06/12/26 14:39  06/12/26 14:39
+FSEEK    OBJ     4k     11 Dir RW       None   06/12/26 14:39  06/12/26 14:39
+FWRITE   OBJ     4k      7 Dir RW       None   06/12/26 14:40  06/12/26 14:40
+GETARGS  OBJ     8k     37 Dir RW       None   06/12/26 14:40  06/12/26 14:40
+GETCH    OBJ     4k      5 Dir RW       None   06/12/26 14:41  06/12/26 14:41
+GETENV   OBJ     4k     15 Dir RW       None   06/12/26 14:41  06/12/26 14:41
+GETFCB   OBJ     4k     16 Dir RW       None   06/12/26 14:42  06/12/26 14:42
+GETS     OBJ     4k      4 Dir RW       None   06/12/26 14:42  06/12/26 14:42
+GETSP    OBJ     4k      1 Dir RW       None   06/12/26 14:42  06/12/26 14:42
+GETUID   OBJ     4k      2 Dir RW       None   06/12/26 14:42  06/12/26 14:42
+GETW     OBJ     4k      3 Dir RW       None   06/12/26 14:42  06/12/26 14:42
+IDIV     OBJ     4k      4 Dir RW       None   06/12/26 14:42  06/12/26 14:42
+IMUL     OBJ     4k      2 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+INDEX    OBJ     4k      2 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+INOUT    OBJ     4k      2 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+IREGSET  OBJ     4k      1 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+ISALPHA  OBJ     4k      2 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+ISATTY   OBJ     4k      3 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+ISDIGIT  OBJ     4k      1 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+ISLOWER  OBJ     4k      1 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+ISSPACE  OBJ     4k      1 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+ISUPPER  OBJ     4k      1 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+LADD     OBJ     4k      1 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+LAND     OBJ     4k      1 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+LDIV     OBJ     4k      7 Dir RW       None   06/12/26 14:43  06/12/26 14:43
+LIBCVER  OBJ     4k      1 Dir RW       None   06/12/26 14:56  06/12/26 14:56
+LINC     OBJ     4k      2 Dir RW       None   06/12/26 14:44  06/12/26 14:44
+LLRSH    OBJ     4k      1 Dir RW       None   06/12/26 14:44  06/12/26 14:44
+LMUL     OBJ     4k      2 Dir RW       None   06/12/26 14:44  06/12/26 14:44
+LONGJMP  OBJ     4k      2 Dir RW       None   06/12/26 14:44  06/12/26 14:44
+LOR      OBJ     4k      1 Dir RW       None   06/12/26 14:44  06/12/26 14:44
+LRELOP   OBJ     4k      2 Dir RW       None   06/12/26 14:44  06/12/26 14:44
+LSUB     OBJ     4k      1 Dir RW       None   06/12/26 14:44  06/12/26 14:44
+LXOR     OBJ     4k      1 Dir RW       None   06/12/26 14:44  06/12/26 14:44
+MALLOC   OBJ     4k     14 Dir RW       None   06/12/26 14:44  06/12/26 14:44
+MAX      OBJ     4k      1 Dir RW       None   06/12/26 14:44  06/12/26 14:44
+MEMCMP   OBJ     4k      2 Dir RW       None   06/12/26 14:45  06/12/26 14:45
+MEMCPY   OBJ     4k      2 Dir RW       None   06/12/26 14:45  06/12/26 14:45
+MEMSET   OBJ     4k      2 Dir RW       None   06/12/26 14:45  06/12/26 14:45
+MKTIME   OBJ     4k     10 Dir RW       None   06/12/26 14:45  06/12/26 14:45
+OPEN     OBJ     4k     11 Dir RW       None   06/12/26 14:46  06/12/26 14:46
+PERROR   OBJ     4k      5 Dir RW       None   06/12/26 14:46  06/12/26 14:46
+PNUM     OBJ     4k      7 Dir RW       None   06/12/26 14:46  06/12/26 14:46
+PRINTF   OBJ     4k      2 Dir RW       None   06/12/26 14:46  06/12/26 14:46
+PUTCHAR  OBJ     4k      3 Dir RW       None   06/12/26 14:46  06/12/26 14:46
+PUTS     OBJ     4k      3 Dir RW       None   06/12/26 14:47  06/12/26 14:47
+PUTW     OBJ     4k      3 Dir RW       None   06/12/26 14:47  06/12/26 14:47
+QSORT    OBJ     4k     10 Dir RW       None   06/12/26 14:47  06/12/26 14:47
+RAND     OBJ     4k      3 Dir RW       None   06/12/26 14:47  06/12/26 14:47
+RCSV     OBJ     4k      1 Dir RW       None   06/12/26 14:47  06/12/26 14:47
+READ     OBJ     4k     15 Dir RW       None   06/12/26 14:48  06/12/26 14:48
+REMOVE   OBJ     4k      2 Dir RW       None   06/12/26 14:48  06/12/26 14:48
+RENAME   OBJ     4k      3 Dir RW       None   06/12/26 14:48  06/12/26 14:48
+REWIND   OBJ     4k      2 Dir RW       None   06/12/26 14:48  06/12/26 14:48
+RINDEX   OBJ     4k      2 Dir RW       None   06/12/26 14:48  06/12/26 14:48
+SBRK     OBJ     4k      3 Dir RW       None   06/12/26 14:48  06/12/26 14:48
+SCANF    OBJ     4k      2 Dir RW       None   06/12/26 14:49  06/12/26 14:49
+SEEK     OBJ     4k      5 Dir RW       None   06/12/26 14:49  06/12/26 14:49
+SETBUF   OBJ     4k      6 Dir RW       None   06/12/26 14:49  06/12/26 14:49
+SHAR     OBJ     4k      1 Dir RW       None   06/12/26 14:49  06/12/26 14:49
+SHLL     OBJ     4k      1 Dir RW       None   06/12/26 14:49  06/12/26 14:49
+SHLR     OBJ     4k      1 Dir RW       None   06/12/26 14:49  06/12/26 14:49
+SIGNAL   OBJ     4k      4 Dir RW       None   06/12/26 14:49  06/12/26 14:49
+SPRINTF  OBJ     4k      3 Dir RW       None   06/12/26 14:50  06/12/26 14:50
+SRAND    OBJ     4k      1 Dir RW       None   06/12/26 14:50  06/12/26 14:50
+SRAND1   OBJ     4k      3 Dir RW       None   06/12/26 14:50  06/12/26 14:50
+SSCANF   OBJ     4k      2 Dir RW       None   06/12/26 14:50  06/12/26 14:50
+START1   OBJ     4k      2 Dir RW       None   06/12/26 14:50  06/12/26 14:50
+START2   OBJ     4k      2 Dir RW       None   06/12/26 14:50  06/12/26 14:50
+STAT     OBJ     4k     11 Dir RW       None   06/12/26 14:51  06/12/26 14:51
+STDCLEAN OBJ     4k      4 Dir RW       None   06/12/26 14:51  06/12/26 14:51
+STRCAT   OBJ     4k      1 Dir RW       None   06/12/26 14:51  06/12/26 14:51
+STRCHR   OBJ     4k      1 Dir RW       None   06/12/26 14:51  06/12/26 14:51
+STRCMP   OBJ     4k      1 Dir RW       None   06/12/26 14:51  06/12/26 14:51
+STRCPY   OBJ     4k      1 Dir RW       None   06/12/26 14:51  06/12/26 14:51
+STRDUP   OBJ     4k      3 Dir RW       None   06/12/26 14:51  06/12/26 14:51
+STRFTIME OBJ     4k     31 Dir RW       None   06/12/26 14:52  06/12/26 14:52
+STRICMP  OBJ     4k      1 Dir RW       None   06/12/26 14:52  06/12/26 14:52
+STRISTR  OBJ     4k      3 Dir RW       None   06/12/26 14:52  06/12/26 14:52
+STRLEN   OBJ     4k      1 Dir RW       None   06/12/26 14:52  06/12/26 14:52
+STRNCAT  OBJ     4k      2 Dir RW       None   06/12/26 14:52  06/12/26 14:52
+STRNCMP  OBJ     4k      2 Dir RW       None   06/12/26 14:52  06/12/26 14:52
+STRNCPY  OBJ     4k      2 Dir RW       None   06/12/26 14:53  06/12/26 14:53
+STRNICMP OBJ     4k      3 Dir RW       None   06/12/26 14:53  06/12/26 14:53
+STRNISTR OBJ     4k      4 Dir RW       None   06/12/26 14:53  06/12/26 14:53
+STRNSTR  OBJ     4k      4 Dir RW       None   06/12/26 14:53  06/12/26 14:53
+STRRCHR  OBJ     4k      1 Dir RW       None   06/12/26 14:53  06/12/26 14:53
+STRSTR   OBJ     4k      3 Dir RW       None   06/12/26 14:53  06/12/26 14:53
+STRTOK   OBJ     4k      4 Dir RW       None   06/12/26 14:53  06/12/26 14:53
+SWAP     OBJ     4k      2 Dir RW       None   06/12/26 14:53  06/12/26 14:53
+SYS_ERR  OBJ     4k      6 Dir RW       None   06/12/26 14:54  06/12/26 14:54
+TIME     OBJ     4k      3 Dir RW       None   06/12/26 14:54  06/12/26 14:54
+TIMEZONE OBJ     4k      1 Dir RW       None   06/12/26 14:54  06/12/26 14:54
+TOLOWER  OBJ     4k      1 Dir RW       None   06/12/26 14:54  06/12/26 14:54
+TOUPPER  OBJ     4k      1 Dir RW       None   06/12/26 14:54  06/12/26 14:54
+UNGETC   OBJ     4k      3 Dir RW       None   06/12/26 14:54  06/12/26 14:54
+UNLINK   OBJ     4k      4 Dir RW       None   06/12/26 14:55  06/12/26 14:55
+WRELOP   OBJ     4k      1 Dir RW       None   06/12/26 14:55  06/12/26 14:55
+WRITE    OBJ     4k     14 Dir RW       None   06/12/26 14:55  06/12/26 14:55
+XTOI     OBJ     4k      2 Dir RW       None   06/12/26 14:55  06/12/26 14:55
+ZC280CPM OBJ     4k      9 Dir RW       None   06/12/26 14:55  06/12/26 14:55
+ZD280CPM OBJ     4k      3 Dir RW       None   06/12/26 14:55  06/12/26 14:55
+ZN280CPM OBJ     4k     10 Dir RW       None   06/12/26 14:55  06/12/26 14:55
+ZR280CPM OBJ     4k     11 Dir RW       None   06/12/26 14:56  06/12/26 14:56
+_EXIT    OBJ     4k      2 Dir RW       None   06/12/26 14:36  06/12/26 14:36
 
-Total Bytes     =    672k  Total Records =     695  Files Found =  167
-Total 1k Blocks =    198   Used/Max Dir Entries For Drive M:  266/ 512
+Total Bytes     =    672k  Total Records =     697  Files Found =  167
+Total 1k Blocks =    198   Used/Max Dir Entries For Drive M:  231/ 512
 
 10E>era e:lib280c.lbr
 10E>; Enter the number of files from above DIR command when prompted
@@ -680,7 +676,7 @@ ABORT   .OBJ | BITFIELD.AS  | BLKCLR  .AS  | BLKCPY  .C   | BMOVE   .AS
 BRELOP  .AS  | BUF     .C   | TESTBDOS.C   | ABS     .OBJ | BUILD-C2.SUB
 BUILDCPM.SUB | BUILDCRT.SUB | BUILDGEN.SUB | BUILDOVR.SUB | BUILDSTD.SUB
 C       .C   | C-JS    .C   | C-ORIG  .C   | TESTARGS.COM | OPTIMH  .C  
-TESTBDOS.COM | C280LIBC.SUB | C280OPTS.    | _EXIT   .AS  | BDOS    .AS 
+TESTBDOS.COM | C280LIBC.BAK | C280OPTS.    | _EXIT   .AS  | BDOS-OLD.AS 
 OPTIMH  .COM | CALLOC  .C   | CGETS   .C   | CHMOD   .C   | CLEANUP .C  
 CLOSE   .C   | BIOS    .AS  | EXIT    .AS  | BUILD-C .LOG | ZCRTCPM .AS 
 CONVTIME.C   | CPUTS   .C   | CREAT   .C   | CSV     .AS  | CSV-CPM .AS 
@@ -692,7 +688,7 @@ FCBNAME .C   | FCLOSE  .C   | C280Z80 .COM | ALRSH   .OBJ | FILBUF  .C
 FILESIZE.C   | ASALLSH .OBJ | FLSBUF  .C   | FOPEN   .C   | FPRINTF .C  
 FPUTC   .AS  | FREAD   .C   | FRELOP  .AS  | FREOPEN .C   | FSCANF  .C  
 ASALRSH .OBJ | ZAS-SRC .LBR | GETARGS .C   | GETCH   .C   | GETENV-O.C  
-GETFCB  .C   | GETS    .C   | GETSP   .AS  | GETUID  .AS  | GETW    .C  
+GETFCB-O.C   | GETS    .C   | GETSP   .AS  | GETUID  .AS  | GETW    .C  
 HELLO   .C   | HELLOS  .C   | HUFF    .H   | IDIV    .AS  | IMUL    .AS 
 INDEX   .AS  | INOUT   .AS  | IREGSET .AS  | ISALPHA .AS  | ISATTY  .C  
 ISDIGIT .AS  | ISLOWER .AS  | ISSPACE .AS  | ISUPPER .AS  | LADD    .AS 
@@ -710,7 +706,7 @@ RELIBCPM.SUB | RELIBGEN.SUB | RELIBSTD.SUB | REMOVE  .C   | RENAME  .C
 REWIND  .C   | RINDEX  .AS  | SBRK    .AS  | SCANF   .C   | SEEK    .C  
 SETBUF  .C   | SHAR    .AS  | SHLL    .AS  | SHLR    .AS  | SIGNAL-O.C  
 SPRINTF .C   | SRAND   .AS  | SRAND1  .C   | SSCANF  .C   | START1  .AS 
-START2  .AS  | STAT    .C   | ASLL    .OBJ | STDCLEAN.C   | STDIO   .I  
+START2  .AS  | STAT-OLD.C   | ASLL    .OBJ | STDCLEAN.C   | STDIO   .I  
 STRCAT  .AS  | STRCHR  .AS  | STRCMP  .AS  | STRCPY  .AS  | STRDUP  .C  
 STRFTIME.C   | STRICMP .AS  | STRISTR .C   | STRLEN  .AS  | STRNCAT .AS 
 STRNCMP .AS  | STRNCPY .AS  | STRNICMP.AS  | STRNISTR.C   | STRNSTR .C  
@@ -732,7 +728,7 @@ WRITE   .C   | XTOI    .AS  | BMOVE   .OBJ | BRELOP  .OBJ | ZD280CPM.AS
 ZDRTCPM .AS  | BUF     .OBJ | CALLOC  .OBJ | CGETS   .OBJ | CHMOD   .OBJ
 ZXCCCPM .AS  | CLEANUP .OBJ | CLOSE   .OBJ | CONVTIME.OBJ | CPUTS   .OBJ
 CREAT   .OBJ | CSV     .OBJ | CTIME   .OBJ | CTYPE_  .OBJ | CTYPE   .OBJ
-COMPLIBC.SUB | DOPRNT  .OBJ | DOSCAN  .OBJ | DUP     .OBJ | EXEC    .OBJ
+COMPLIBC.BAK | DOPRNT  .OBJ | DOSCAN  .OBJ | DUP     .OBJ | EXEC    .OBJ
 EXECL   .OBJ | _EXIT   .OBJ | EXIT    .OBJ | FAKECLEA.OBJ | FAKECPCL.OBJ
 FCBNAME .OBJ | FCLOSE  .OBJ | FFLUSH  .OBJ | FGETC   .OBJ | FILBUF  .OBJ
 FLSBUF  .OBJ | FOPEN   .OBJ | FPRINTF .OBJ | FPUTC   .OBJ | FREAD   .OBJ
@@ -756,27 +752,30 @@ STRISTR .OBJ | STRLEN  .OBJ | STRNCAT .OBJ | STRNCMP .OBJ | STRNCPY .OBJ
 STRNICMP.OBJ | STRNISTR.OBJ | STRNSTR .OBJ | STRRCHR .OBJ | STRSTR  .OBJ
 STRTOK  .OBJ | SWAP    .OBJ | SYS_ERR .OBJ | TIME    .OBJ | TIMEZONE.OBJ
 TOLOWER .OBJ | TOUPPER .OBJ | UNGETC  .OBJ | UNLINK  .OBJ | WRELOP  .OBJ
-WRITE   .OBJ | FILESIZE.COM | @LIBC309.-21 | XTOI    .OBJ | ZCRTCPM .OBJ
+WRITE   .OBJ | FILESIZE.COM | TEST9511.C   | XTOI    .OBJ | ZCRTCPM .OBJ
 LIBOVR  .LIB | C280LIBC.LOG | ZDRTCPM .OBJ | EXEC-BLD.SUB | FGETC   .C  
 FGETC-O .AS  | TESTVER .COM | FPUTC   .C   | FPUTC-O .AS  | FSHOW   .C  
 ZNRTCPM .OBJ | ZRRTCPM .OBJ | LIBCVER .OBJ | MAKELIBC.LOG | TEST    .DAT
 TESTBIOS.COM | TESTFILE.COM | TESTFTIM.COM | TESTHELL.COM | TESTIO  .COM
 TESTOVR .COM | TESTOVR1.OVR | TESTOVR2.OVR | TESTOVRX.SYM | TESTPR  .COM
 TESTRC  .COM | TESTSTR .COM | TESTTRIG.COM | TESTUID .COM | TESTVIEW.COM
-TESTWILD.COM | LIB280C .LIB | MAKELIBC.SUB | ZC280CPM.OBJ | ZD280CPM.OBJ
-BUILD-C .SUB | ZN280CPM.OBJ | ZR280CPM.OBJ | GETENV  .C   | C309-20 .COM
-SIGNAL  .C   | C280-20 .COM | OPTIMH80.COM | M280LIBC.SUB | TEST280 .LOG
+TESTWILD.COM | MAKELIBC.SUB | LIB280C .LIB | ZD280CPM.OBJ | ZN280CPM.OBJ
+@LIBC309.-21 | ZR280CPM.OBJ | BUILD-C .SUB | GETENVO .C   | C309-21 .COM
+SIGNAL  .C   | C280-21 .COM | OPTIMH80.COM | T       .TMP | TEST280 .LOG
 TEST-OPT.AS2 | TEST    .SUB | TEST280 .SUB | TEST-OPT.AS3 | LIBC21  .LIB
-FSEEK   .C   | FWRITE  .C   | MKLIBC  .SUB | C309-20 .C   | MAKELIBC.BAK
-Drive E: Total 8000k, Used 7464k, Free 536k
+ZC280CPM.OBJ | C309-21 .C   | FSEEK   .C   | FWRITE  .C   | MKLIBC  .SUB
+TIME9511.C   | TEST9511.OBJ | TIME9511.COM | TEST9511.COM | BDOS    .AS 
+GETFCB  .C   | STAT    .C   | GETENV  .C   | M280LIBC.BAK | COMPLIBC.SUB
+C280LIBC.SUB | MAKELIBC.BAK | M280LIBC.SUB | LIBC22  .LIB | 
+Drive E: Total 8000k, Used 7632k, Free 368k
 
 Library E10:LIB280C.LBR^G not found.
   To make it, enter the number of entries to allow.
   Press RETURN now to abort making the library.
-Allow how many entries: 167
+Allow how many entries: 168
 Library E10:LIB280C.LBR open.
-(Buffer size: 216 sectors)
-Active entries: 1, Deleted: 0, Free: 167, Total: 168.
+(Buffer size: 214 sectors)
+Active entries: 1, Deleted: 0, Free: 171, Total: 172.
 Adding:    M10:ISLOWER .OBJ
 Adding:    M10:ISSPACE .OBJ
 Adding:    M10:ISUPPER .OBJ
@@ -944,7 +943,7 @@ Adding:    M10:ZD280CPM.OBJ
 Adding:    M10:ZN280CPM.OBJ
 Adding:    M10:ZR280CPM.OBJ
 Adding:    M10:LIBCVER .OBJ
-Active entries: 168, Deleted: 0, Free: 0, Total: 168.
+Active entries: 168, Deleted: 0, Free: 4, Total: 172.
 
 Closing E10:LIB280C.LBR...
 

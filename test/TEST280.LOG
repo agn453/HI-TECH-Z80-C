@@ -1,11 +1,11 @@
 
 10E>date
 A:DATE     COM  (User 0)
-Tue 02/09/2025 13:51:35
+Sun 06/12/2026 15:40:19
 10E>; Compile all test280
 10E>c280 -v -o2 filesize.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: FILESIZE.C M:$CTMP1.$$$
@@ -26,7 +26,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testver.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTVER.C M:$CTMP1.$$$
@@ -47,7 +47,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testio.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTIO.C M:$CTMP1.$$$
@@ -68,7 +68,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testuid.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTUID.C M:$CTMP1.$$$
@@ -89,7 +89,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 teststr.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTSTR.C M:$CTMP1.$$$
@@ -110,7 +110,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testbios.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTBIOS.C M:$CTMP1.$$$
@@ -131,7 +131,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testbdos.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTBDOS.C M:$CTMP1.$$$
@@ -152,7 +152,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testtrig.c -lf
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTTRIG.C M:$CTMP1.$$$
@@ -173,7 +173,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testftim.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTFTIM.C M:$CTMP1.$$$
@@ -194,7 +194,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testfile.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTFILE.C M:$CTMP1.$$$
@@ -215,7 +215,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testaes.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTAES.C M:$CTMP1.$$$
@@ -236,7 +236,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testrc.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTRC.C M:$CTMP1.$$$
@@ -257,7 +257,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testview.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTVIEW.C M:$CTMP1.$$$
@@ -278,7 +278,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testwild.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTWILD.C M:$CTMP1.$$$
@@ -299,7 +299,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -ftestovrx.sym -v -o2 testovr.c -lovr
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTOVR.C M:$CTMP1.$$$
@@ -320,7 +320,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -y -o2 -v testovr2.c testovrx.sym
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 TESTOVR2.C
@@ -339,12 +339,12 @@ ERA M:$CTMP1.$$$
 ERA M:$CTMP2.$$$
 ERA M:$CTMP3.$$$
 ERA M:$CTMP5.$$$
-0:A:LINQ -Z -Ptext=031C2h,data -C31C2H -OTESTOVR2.OVR TESTOVR2.OBJ TESTOVRX.OBJ
+0:A:LINQ -Z -Ptext=031CDh,data -C31CDH -OTESTOVR2.OVR TESTOVR2.OBJ TESTOVRX.OBJ
 ERA M:$$EXEC.$$$
 
 10E>c280 -y -o2 -v testovr1.c testovrx.sym
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 TESTOVR1.C
@@ -363,12 +363,12 @@ ERA M:$CTMP1.$$$
 ERA M:$CTMP2.$$$
 ERA M:$CTMP3.$$$
 ERA M:$CTMP5.$$$
-0:A:LINQ -Z -Ptext=031C2h,data -C31C2H -OTESTOVR1.OVR TESTOVR1.OBJ TESTOVRX.OBJ
+0:A:LINQ -Z -Ptext=031CDh,data -C31CDH -OTESTOVR1.OVR TESTOVR1.OBJ TESTOVRX.OBJ
 ERA M:$$EXEC.$$$
 
 10E>c280 -a -v -o2 testhell.c -lc
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTHELL.C M:$CTMP1.$$$
@@ -391,7 +391,7 @@ ERA M:$$EXEC.$$$
 
 10E>c280 -v -o2 testpr.c
 A:C280     COM  (User 0)
-Hi-Tech Z280 C Compiler (CP/M-80) V3.09-20
+Hi-Tech Z280 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
 Updated from https://github.com/agn453/HI-TECH-Z80-C
 0:A:CPP -DCPM -DHI_TECH_C -Dz80 -DZ280 -I0:A: TESTPR.C M:$CTMP1.$$$
@@ -417,7 +417,7 @@ Machine (MCS80/Z80)
 BDOS Address (0xE500)
 BIOS Address (0xF800)
 TPA Size (57.0K)
-C library version LIB280C 3.09-20
+C library version LIB280C 3.09-22
 Using DOS Plus exact file size mode
 
 10E>era testio.sta
@@ -470,7 +470,7 @@ strnicmp test:
 10E>testbios
 E:TESTBIOS COM
 Z3ENV is not established.  (This is not an error.)
-Press a key: rc = 005A, character = Z
+Press a key: rc = 0058, character = X
 The next message should say "Did this work?"
 Did this work?
 
@@ -534,8 +534,8 @@ E:TESTTRIG COM
 
 10E>testftim
 E:TESTFTIM COM
-34: 02:05 PM
-Tue Sep 02 14:05:05 2025
+34: 03:53 PM
+Sun Dec 06 15:53:35 2026
 
 
 10E>testfile
@@ -671,23 +671,25 @@ Program name: TESTWILD
 25: TESTVER.C
 26: TESTVIEW.C
 27: TESTWILD.C
-28: TESTARGS.COM
-29: TESTBDOS.COM
-30: TESTAES.COM
-31: TESTVER.COM
-32: TESTBIOS.COM
-33: TESTFILE.COM
-34: TESTFTIM.COM
-35: TESTHELL.COM
-36: TESTIO.COM
-37: TESTOVR.COM
-38: TESTPR.COM
-39: TESTRC.COM
-40: TESTSTR.COM
-41: TESTTRIG.COM
-42: TESTUID.COM
-43: TESTVIEW.COM
-44: TESTWILD.COM
+28: TEST9511.C
+29: TESTARGS.COM
+30: TESTBDOS.COM
+31: TESTAES.COM
+32: TESTVER.COM
+33: TESTBIOS.COM
+34: TESTFILE.COM
+35: TESTFTIM.COM
+36: TESTHELL.COM
+37: TESTIO.COM
+38: TESTOVR.COM
+39: TESTPR.COM
+40: TESTRC.COM
+41: TESTSTR.COM
+42: TESTTRIG.COM
+43: TESTUID.COM
+44: TESTVIEW.COM
+45: TESTWILD.COM
+46: TEST9511.COM
 
 10E>testhell
 E:TESTHELL COM
@@ -700,17 +702,17 @@ string: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 10E>filesize test*.*
 E:FILESIZE COM
-argc = 65
+argc = 68
                          Bytes
              File   ftell()   fopen() Sectors    kB
 ----------------- --------- --------- ------- -----
        TESTBDOS.C      1280      1280      10     2
      TESTARGS.COM     12544     12544      98    13
      TESTBDOS.COM     12288     12288      96    12
-         TEST.LOG     22912     22912     179    23
+         TEST.LOG     23040     23040     180    23
       TEST-OPT.AS       896       896       7     1
         TESTAES.C     13952     13952     109    14
-      TESTAES.COM     15616     15616     122    16
+      TESTAES.COM     15744     15744     123    16
        TESTARGS.C       256       256       2     1
        TESTBIOS.C      1280      1280      10     2
        TESTBUG.AS      4480      4480      35     5
@@ -733,7 +735,6 @@ argc = 65
         TESTPWD.C      1152      1152       9     2
        TESTQSRT.C       768       768       6     1
          TESTRC.C       256       256       2     1
-     TESTOVR2.OBJ       256       256       2     1
         TESTREL.C       128       128       1     1
         TESTSTR.C       896       896       7     1
         TESTSUB.C      1280      1280      10     2
@@ -743,6 +744,7 @@ argc = 65
       TESTVER.SUB       128       128       1     1
        TESTVIEW.C      1024      1024       8     1
        TESTWILD.C       896       896       7     1
+       TEST9511.C      4992      4992      39     5
       TESTVER.COM     12800     12800     100    13
          TEST.DAT         7         7       1     1
      TESTBIOS.COM     12544     12544      98    13
@@ -761,13 +763,16 @@ argc = 65
       TESTUID.COM     12032     12032      94    12
      TESTVIEW.COM     12160     12160      95    12
      TESTWILD.COM     12032     12032      94    12
+     TESTOVR2.OBJ       256       256       2     1
+     TESTOVRX.OBJ      2944      2944      23     3
       TEST280.LOG     21120     21120     165    21
      TEST-OPT.AS2      1311      1311      11     2
          TEST.SUB       896       896       7     1
       TEST280.SUB      1024      1024       8     1
      TEST-OPT.AS3      1214      1214      10     2
-     TESTOVRX.OBJ      2944      2944      23     3
      TESTOVR1.OBJ       256       256       2     1
+     TEST9511.OBJ     14464     14464     113    15
+     TEST9511.COM         0         0       0     0
 
 10E>; Z280 optimiser
 10E>optimh -f test-opt.as test-opt.as2

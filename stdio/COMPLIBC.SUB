@@ -1,7 +1,7 @@
 era complibc.log
 put console output to file complibc.log [system]
 date
-; Compile all LIBC19.LIB modules from sources
+; Compile all LIBC22.LIB modules from sources
 c
 <-o -v -c abort.c \
 <abs.as \

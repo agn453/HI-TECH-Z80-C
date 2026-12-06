@@ -11,7 +11,7 @@ ZXCC[^3].
 Each release is a consolidated milestone with various updates and
 patches applied.  You should read this README.md file for details.
 
-The latest release is V3.09-21 (see Modification History below).
+The latest release is V3.09-22 (see Modification History below).
 
 If you only wish to download the latest binary distribution, download
 it from
@@ -1904,6 +1904,7 @@ to the LIB9511.LIB ```pow()``` routine to improve precision.  Rebuilt the
 binary distribution to include it.
 
 ## Include CP/M-Plus submit file for installing the compiler
+<!-- November 2, 2026 -->
 
 I've added the CP/M-Plus submit file that I use to install (or
 re-install) the compiler binaries from the
@@ -1916,6 +1917,30 @@ in your start-up PROFILE.SUB file).
 
 You can download it directly from
 [HTC-INS.SUB](https://raw.githubusercontent.com/agn453/HI-TECH-Z80-C/master/dist/HTC-INS.SUB).
+
+
+## V3.09-22 with fixes for running under MP/M etc
+<!-- December 6, 2026 -->
+
+Thanks to @joliverosh there's some bug fixes for executables running under
+MP/M (issue #58).  The ```bdos()``` now correctly checks for MP/M and
+processes the appropriate extended-error status for CP/M-Plus.  He also
+provided a fix to ```setfcb()``` and ```stat()``` to use the exact file size
+of the last record.  The ```getenv()``` library routine was dropping the
+last character in the ENVIRON file for lines not terminated by a new-line CR-LF
+too.
+
+Phillip Stevens has also reported some issues and provided pointers to fixes to
+library routines that were made using various AI tools.  You'll find
+these updates in Phillip's fork at https://github.com/feilipu/HI-TECH-Z80-C
+with a list of [library fixes here.](https://github.com/feilipu/HI-TECH-Z80-C/blob/master/LIBRARY-REPAIRS.md)
+
+At present, I have decided to only fix/enhance modules in this repository
+when they are reported via an open issue by a hobbyist user of HI-TECH Z80 C
+and not by AI tools.
+
+I have also re-jigged the library build procedure to fix a couple more
+issues that could cause an ```undefined symbol:``` error during linking.
 
 
 
@@ -1945,4 +1970,4 @@ provider to be able to post messages.
 
 --
 
-Tony Nicholson, Monday 02-Nov-2026
+Tony Nicholson, Monday 06-Dec-2026

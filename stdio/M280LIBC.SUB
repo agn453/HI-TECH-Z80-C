@@ -20,7 +20,6 @@ libr
 <fwrite.obj	\
 <getw.obj	\
 <putw.obj	\
-<close.obj	\
 <putchar.obj	\
 <perror.obj	\
 <fputc.obj	\
@@ -58,8 +57,8 @@ libr
 <creat.obj	\
 <time.obj	\
 <convtime.obj	\
-<timezone.obj	\
 <mktime.obj	\
+<timezone.obj	\
 <isatty.obj	\
 <cleanup.obj	\
 <close.obj	\
@@ -109,6 +108,7 @@ libr
 <index.obj	\
 <strchr.obj	\
 <qsort.obj	\
+<strdup.obj	\
 <malloc.obj	\
 <max.obj	\
 <idiv.obj	\
@@ -136,7 +136,6 @@ libr
 <strncpy.obj	\
 <strstr.obj	\
 <strnstr.obj	\
-<strdup.obj	\
 <stricmp.obj	\
 <stristr.obj	\
 <strnicmp.obj	\

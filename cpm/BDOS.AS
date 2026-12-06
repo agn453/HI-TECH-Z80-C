@@ -211,14 +211,11 @@ retry:
 	ld	a,(ix+func)	; Get BDOS function number
 	cp	160		; Check range
 	jr	nc,2f		; Skip extended processing if out of range
-	push	hl		; Save BDOS return code
-	ld	c,12		; Get CP/M version
-	call	entry
-	dec	l		; set Z bit if MP/M
-	pop	hl		; Restore BDOS result before checking version
-	jr	z,2f		; No return codes for MP/M
-	cp	30h		; Need at least 3.x
-	jr	c,2f		; No extended error processing if not CP/M+
+
+; Look the function up in the bitmap first: most calls (console, DMA,
+; user number...) can not return an extended error, and for them there
+; is no need to ask the BDOS for the version again.
+
 	ld	iy,instruction	; Prepare to modify code
 	ld	a,(ix+func)	; Get function number again
 	push	af		; Save it for a moment
@@ -237,6 +234,17 @@ retry:
 instruction:
 	bit	0,(iy+0)	; This gets modified by foregoing code
 	jr	z,2f		; Not a function returning an extended error
+	push	hl		; Save BDOS return code
+	push	ix		; The BDOS need not preserve IX
+	ld	c,12		; Get CP/M version
+	call	entry
+	pop	ix
+	dec	h		; set Z bit if MP/M (it returns H = 1)
+	ld	a,l		; A = version (flags unchanged)
+	pop	hl		; Restore BDOS result before checking version
+	jr	z,2f		; No return codes for MP/M
+	cp	30h		; Need at least 3.x
+	jr	c,2f		; No extended error processing if not CP/M+
 	ld	a,l		; Check for error
 	inc	a		; Only 0xFF indicates an extended error
 	ld	a,-16		; Pre-condition for a zero

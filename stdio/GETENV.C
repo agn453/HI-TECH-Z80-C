@@ -16,13 +16,21 @@ static char loadenv(char *name, char **avec, char *abuf, short *i,
 {
     FILE *fp;
     register char *cp;
+    short n;
+    int c;
 
     if((fp = fopen(name, "r")) == NULL) return(0);
 
     while((*i) < avsize - 1 && fgets(abuf, absize, fp)) {
-        cp = sbrk(strlen(abuf)+1);
+        n = strlen(abuf);
+        if (n && abuf[n-1] == '\n')
+            abuf[--n] = 0;          /* strip the newline, if there is one */
+        else                        /* line too long: skip the rest of it */
+            while ((c = getc(fp)) != EOF && c != '\n')
+                ;
+        if ((cp = sbrk(n+1)) == (char *)-1)
+            break;                  /* no room: keep what we have */
         strcpy(cp, abuf);
-        cp[strlen(cp)-1] = 0;
         avec[(*i)++] = cp;
     }
     fclose(fp);

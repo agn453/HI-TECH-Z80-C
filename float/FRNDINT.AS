@@ -3,7 +3,8 @@
 ;	double	frndint(val)
 ;	double	val;
 
-;	Round the argument to an integral value, return as a double
+;	Convert the argument to an integral value with ftol (it drops the
+;	fraction unless ROUND is set there), return as a double. floor() and ceil() adjust the result.
 
 	global	__frndint, altof, ftol
 

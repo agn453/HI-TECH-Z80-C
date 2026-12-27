@@ -3,7 +3,8 @@ put console output to file test280.log [system]
 date
 ; Compile all test280
 c280 -v -o2 filesize.c
-c280 -v -o2 testver.c
+c280 -v -o2 testver.c -lf
+c280 -v -o2 testf.c -lf
 c280 -v -o2 testio.c
 c280 -v -o2 testuid.c
 c280 -v -o2 teststr.c
@@ -22,6 +23,7 @@ c280 -y -o2 -v testovr1.c testovrx.sym
 c280 -a -v -o2 testhell.c -lc
 c280 -v -o2 testpr.c
 testver
+testf
 era testio.sta
 era testio.out
 era testio.err

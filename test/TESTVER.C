@@ -4,6 +4,7 @@
 
 extern char _exact;	/* exact file size mode */
 extern char *_libcver;	/* LIBC version string */
+extern char *_libfver;	/* LIBF version string */
 
 int main(int argc, char ** argv)
 {
@@ -15,6 +16,7 @@ int main(int argc, char ** argv)
     int* bdosaddr=(int*)6;
     int* biosaddr=(int*)1;
     unsigned int tpa;
+    float tpafk;
 
     i=bdos(CPMVERS,0);
     switch(i) {
@@ -54,6 +56,9 @@ int main(int argc, char ** argv)
     fprintf(stdout,"TPA Size (%u.%uK)\n",tpa/1024,(tpa % 1024)/100);
 
     fprintf(stdout,"C library version %s\n",_libcver);
+    tpafk=(float) tpa /1024.0;
+    fprintf(stdout,"C floating point library version %s (tpa %6.3fK)\n",
+	_libfver,tpafk);
     switch(_exact) {
     case 'C':
         printf("Exact file size not used (CP/M 2 mode)\n");

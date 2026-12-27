@@ -1943,6 +1943,28 @@ I have also re-jigged the library build procedure to fix a couple more
 issues that could cause an ```undefined symbol:``` error during linking.
 
 
+## Fix to internal ftol() routine to truncate instead of round
+<!-- December 28, 2026 -->
+
+
+The floating-point library routine ```ftol()``` (used for casting a ```float```
+to an ```int```, ```long``` or ```char```) has been changed to truncate the
+fractional part rather than round it up.  This alters the bahaviour to be
+consistent with modern C implementations.  It is a fix for issue #59 raised
+by @joliverosh.
+
+The change updates the floating-point library files
+[dist/LIBF.LIB](https://raw.githubusercontent.com/agn453/HI-TECH-Z80-C/master/dist/LIBF.LIB)
+(and
+[z280dist/LIB280F.LIB](https://raw.githubusercontent.com/agn453/HI-TECH-Z80-C/master/z280dist/LIB280F.LIB)
+for the Z280) as well as the source
+[float/FTOL.AS](https://raw.githubusercontent.com/agn453/HI-TECH-Z80-C/master/float/FTOL.AS).
+
+The change should have minimal impact - but should you wish to revert to the
+old rounding behaviour - you can edit the float/FTOL.AS source changing the
+ROUND equate to ```true```, then assemble and replace the module in LIBF.LIB.
+
+
 
 [^1]: RunCPM is a multi-platform, portable, Z80 CP/M 2.2 emulator.  It is
 actively maintained and available from https://github.com/MockbaTheBorg/RunCPM
@@ -1970,4 +1992,4 @@ provider to be able to post messages.
 
 --
 
-Tony Nicholson, Sunday 06-Dec-2026
+Tony Nicholson, Monday 28-Dec-2026

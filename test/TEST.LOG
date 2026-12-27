@@ -1,7 +1,7 @@
 
 10E>date
 A:DATE     COM  (User 0)
-Sun 06/12/2026 15:26:12
+Mon 28/12/2026 08:34:34
 10E>; Compile all tests
 10E>c -v -o filesize.c
 A:C        COM  (User 0)
@@ -21,7 +21,7 @@ ERA M:$CTMP5.$$$
 ERA FILESIZE.OBJ
 ERA M:$$EXEC.$$$
 
-10E>c -v -o testver.c
+10E>c -v -o testver.c -lf
 A:C        COM  (User 0)
 Hi-Tech Z80 C Compiler (CP/M-80) V3.09-22
 Copyright (C) 1984-87 HI-TECH SOFTWARE
@@ -35,8 +35,26 @@ ERA M:$CTMP1.$$$
 ERA M:$CTMP2.$$$
 ERA M:$CTMP3.$$$
 ERA M:$CTMP5.$$$
-0:A:LINQ -Z -Ptext=0,data,bss -C100H -OTESTVER.COM 0:A:CRTCPM.OBJ TESTVER.OBJ 0:A:LIBC.LIB
+0:A:LINQ -Z -Ptext=0,data,bss -C100H -OTESTVER.COM 0:A:CRTCPM.OBJ TESTVER.OBJ 0:A:LIBF.LIB 0:A:LIBC.LIB
 ERA TESTVER.OBJ
+ERA M:$$EXEC.$$$
+
+10E>c -v -o testf.c -lf
+A:C        COM  (User 0)
+Hi-Tech Z80 C Compiler (CP/M-80) V3.09-22
+Copyright (C) 1984-87 HI-TECH SOFTWARE
+Updated from https://github.com/agn453/HI-TECH-Z80-C
+0:A:CPP -DCPM -DHI_TECH_C -Dz80 -I0:A: TESTF.C M:$CTMP1.$$$
+0:A:P1 M:$CTMP1.$$$ M:$CTMP2.$$$ M:$CTMP3.$$$
+0:A:CGEN M:$CTMP2.$$$ M:$CTMP1.$$$
+0:A:OPTIM M:$CTMP1.$$$ M:$CTMP2.$$$
+0:A:ZAS -J -N -OTESTF.OBJ M:$CTMP2.$$$
+ERA M:$CTMP1.$$$
+ERA M:$CTMP2.$$$
+ERA M:$CTMP3.$$$
+ERA M:$CTMP5.$$$
+0:A:LINQ -Z -Ptext=0,data,bss -C100H -OTESTF.COM 0:A:CRTCPM.OBJ TESTF.OBJ 0:A:LIBF.LIB 0:A:LIBC.LIB
+ERA TESTF.OBJ
 ERA M:$$EXEC.$$$
 
 10E>c -v -o testio.c
@@ -361,7 +379,46 @@ BDOS Address (0xE500)
 BIOS Address (0xF800)
 TPA Size (57.0K)
 C library version LIBC 3.09-22
+C floating point library version LIBF 3.09-22 (tpa 57.000K)
 Using DOS Plus exact file size mode
+
+10E>testf
+E:TESTF    COM
+(long)1.5   = 1   expected 1
+(long)2.75  = 2   expected 2
+(long)-1.5  = -1   expected -1
+(int)0.5    = 0   expected 0
+(long)-9876544.000000 = -9876544L
+(long)-9876542.000000 = -9876542L
+(long)-9876538.000000 = -9876538L
+(long)-9876531.000000 = -9876530L
+(long)-9876514.000000 = -9876514L
+(long)-9876482.000000 = -9876482L
+(long)-9876418.000000 = -9876418L
+(long)-9876290.000000 = -9876290L
+(long)-9876034.000000 = -9876034L
+(long)-9875522.000000 = -9875522L
+(long)-9874498.000000 = -9874498L
+(long)-9872450.000000 = -9872450L
+(long)-9868354.000000 = -9868354L
+(long)-9860162.000000 = -9860162L
+(long)-9843778.000000 = -9843778L
+(long)-9811010.000000 = -9811010L
+(long)-9745474.000000 = -9745474L
+(long)-9614402.000000 = -9614402L
+(long)-9352258.000000 = -9352258L
+(long)-8827971.000000 = -8827970L
+(long)-7779394.400000 = -7779394L
+(long)-5682242.000000 = -5682242L
+(long)-1487938.000000 = -1487938L
+(long)6900670.400000 = 6900670L
+(long)23677888.000000 = 23677886L
+(long)57232316.000000 = 57232316L
+(long)124341190.000000 = 124341176L
+(long)258558900.000000 = 258558896L
+(long)526994360.000000 = 526994336L
+(long)1063865300.000000 = 1063865216L
+(long)2137607000.000000 = 2137607040L
 
 10E>era testio.sta
 10E>era testio.out
@@ -413,7 +470,7 @@ strnicmp test:
 10E>testbios
 E:TESTBIOS COM
 Z3ENV is not established.  (This is not an error.)
-Press a key: rc = 005A, character = Z
+Press a key: rc = 0058, character = X
 The next message should say "Did this work?"
 Did this work?
 
@@ -455,30 +512,30 @@ First some perror() tests ...
 E:TESTTRIG COM
 
   n  LN             EXP            SIN            COS            ATAN
- 01  0.000000e+00   2.718282e+00   8.414710e-01   5.403027e-01   7.853984e-01 
- 02  6.931472e-01   7.389057e+00   9.092979e-01  -4.161470e-01   1.107149e+00 
- 03  1.098612e+00   2.008553e+01   1.411210e-01  -9.899925e-01   1.249046e+00 
- 04  1.386294e+00   5.459816e+01  -7.568022e-01  -6.536458e-01   1.325818e+00 
- 05  1.609438e+00   1.484131e+02  -9.589247e-01   2.836612e-01   1.373401e+00 
- 06  1.791759e+00   4.034287e+02  -2.794167e-01   9.601700e-01   1.405648e+00 
- 07  1.945910e+00   1.096633e+03   6.569862e-01   7.539034e-01   1.428900e+00 
- 08  2.079441e+00   2.980960e+03   9.893584e-01  -1.454998e-01   1.446442e+00 
- 09  2.197225e+00   8.103081e+03   4.121198e-01  -9.111303e-01   1.460140e+00 
- 10  2.302585e+00   2.202647e+04  -5.440199e-01  -8.390721e-01   1.471128e+00 
- 11  2.397895e+00   5.987416e+04  -9.999902e-01   4.425162e-03   1.480137e+00 
- 12  2.484906e+00   1.627547e+05  -5.365752e-01   8.438536e-01   1.487656e+00 
- 13  2.564949e+00   4.424134e+05   4.201660e-01   9.074473e-01   1.494025e+00 
- 14  2.639057e+00   1.202605e+06   9.906074e-01   1.367387e-01   1.499489e+00 
- 15  2.708050e+00   3.269020e+06   6.502893e-01  -7.596868e-01   1.504229e+00 
- 16  2.772589e+00   8.886121e+06  -2.879014e-01  -9.576599e-01   1.508378e+00 
- 17  2.833213e+00   2.415499e+07  -9.613971e-01  -2.751643e-01   1.512041e+00 
- 18  2.890371e+00   6.565992e+07  -7.509893e-01   6.603170e-01   1.515298e+00 
- 19  2.944439e+00   1.784822e+08   1.498742e-01   9.887048e-01   1.518214e+00 
+ 01  0.000000e+00   2.718281e+00   8.414713e-01   5.403028e-01   7.853984e-01 
+ 02  6.931472e-01   7.389053e+00   9.092976e-01  -4.161476e-01   1.107149e+00 
+ 03  1.098612e+00   2.008552e+01   1.411195e-01  -9.899930e-01   1.249045e+00 
+ 04  1.386294e+00   5.459809e+01  -7.568034e-01  -6.536440e-01   1.325817e+00 
+ 05  1.609438e+00   1.484130e+02  -9.589241e-01   2.836642e-01   1.373401e+00 
+ 06  1.791759e+00   4.034281e+02  -2.794138e-01   9.601711e-01   1.405647e+00 
+ 07  1.945910e+00   1.096632e+03   6.569884e-01   7.539010e-01   1.428899e+00 
+ 08  2.079441e+00   2.980951e+03   9.893582e-01  -1.455027e-01   1.446441e+00 
+ 09  2.197225e+00   8.103070e+03   4.121158e-01  -9.111318e-01   1.460139e+00 
+ 10  2.302585e+00   2.202641e+04  -5.440236e-01  -8.390698e-01   1.471127e+00 
+ 11  2.397895e+00   5.987400e+04  -9.999905e-01   4.429656e-03   1.480136e+00 
+ 12  2.484906e+00   1.627543e+05  -5.365700e-01   8.438562e-01   1.487655e+00 
+ 13  2.564949e+00   4.424122e+05   4.201716e-01   9.074452e-01   1.494024e+00 
+ 14  2.639058e+00   1.202601e+06   9.906083e-01   1.367328e-01   1.499489e+00 
+ 15  2.708050e+00   3.269011e+06   6.502848e-01  -7.596909e-01   1.504228e+00 
+ 16  2.772589e+00   8.886073e+06  -2.879071e-01  -9.576581e-01   1.508378e+00 
+ 17  2.833213e+00   2.415486e+07  -9.613985e-01  -2.751586e-01   1.512040e+00 
+ 18  2.890371e+00   6.565974e+07  -7.509834e-01   6.603216e-01   1.515297e+00 
+ 19  2.944439e+00   1.784818e+08   1.498831e-01   9.887040e-01   1.518213e+00 
 
 10E>testftim
 E:TESTFTIM COM
-34: 03:38 PM
-Sun Dec 06 15:38:51 2026
+34: 08:48 AM
+Mon Dec 28 08:48:32 2026
 
 
 10E>testfile
@@ -516,6 +573,7 @@ int main() {
 
 extern char _exact;	/* exact file size mode */
 extern char *_libcver;	/* LIBC version string */
+extern char *_libfver;	/* LIBF version string */
 
 int main(int argc, char ** argv)
 {
@@ -527,6 +585,7 @@ int main(int argc, char ** argv)
     int* bdosaddr=(int*)6;
     int* biosaddr=(int*)1;
     unsigned int tpa;
+    float tpafk;
 
     i=bdos(CPMVERS,0);
     switch(i) {
@@ -566,6 +625,9 @@ int main(int argc, char ** argv)
     fprintf(stdout,"TPA Size (%u.%uK)\n",tpa/1024,(tpa % 1024)/100);
 
     fprintf(stdout,"C library version %s\n",_libcver);
+    tpafk=(float) tpa /1024.0;
+    fprintf(stdout,"C floating point library version %s (tpa %6.3fK)\n",
+	_libfver,tpafk);
     switch(_exact) {
     case 'C':
         printf("Exact file size not used (CP/M 2 mode)\n");
@@ -611,28 +673,32 @@ Program name: TESTWILD
 22: TESTSUB.C
 23: TESTTRIG.C
 24: TESTUID.C
-25: TESTVER.C
+25: TESTVERO.C
 26: TESTVIEW.C
 27: TESTWILD.C
 28: TEST9511.C
-29: TESTARGS.COM
-30: TESTBDOS.COM
-31: TESTAES.COM
-32: TESTVER.COM
-33: TESTBIOS.COM
-34: TESTFILE.COM
-35: TESTFTIM.COM
-36: TESTHELL.COM
-37: TESTIO.COM
-38: TESTOVR.COM
-39: TESTPR.COM
-40: TESTRC.COM
-41: TESTSTR.COM
-42: TESTTRIG.COM
-43: TESTUID.COM
-44: TESTVIEW.COM
-45: TESTWILD.COM
-46: TEST9511.COM
+29: TESTVER.C
+30: TESTF.C
+31: TESTARGS.COM
+32: TESTBDOS.COM
+33: TESTAES.COM
+34: TESTVER.COM
+35: TESTBIOS.COM
+36: TESTFILE.COM
+37: TESTFTIM.COM
+38: TESTHELL.COM
+39: TESTIO.COM
+40: TESTOVR.COM
+41: TESTPR.COM
+42: TESTRC.COM
+43: TESTSTR.COM
+44: TESTTRIG.COM
+45: TESTUID.COM
+46: TESTVIEW.COM
+47: TESTWILD.COM
+48: TEST9511.COM
+49: TESTVERF.COM
+50: TESTF.COM
 
 10E>testhell
 E:TESTHELL COM
@@ -645,14 +711,15 @@ string: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 10E>filesize test*.*
 E:FILESIZE COM
-argc = 68
+argc = 75
                          Bytes
              File   ftell()   fopen() Sectors    kB
 ----------------- --------- --------- ------- -----
        TESTBDOS.C      1280      1280      10     2
      TESTARGS.COM     12544     12544      98    13
      TESTBDOS.COM     13568     13568     106    14
-         TEST.LOG     19072     19072     149    19
+      TEST280.BAK      1152      1152       9     2
+         TEST.LOG     21376     21376     167    21
       TEST-OPT.AS       896       896       7     1
         TESTAES.C     13952     13952     109    14
       TESTAES.COM     17152     17152     134    17
@@ -683,12 +750,13 @@ argc = 68
         TESTSUB.C      1280      1280      10     2
        TESTTRIG.C      4480      4480      35     5
         TESTUID.C       384       384       3     1
-        TESTVER.C      1920      1920      15     2
+       TESTVERO.C      1920      1920      15     2
       TESTVER.SUB       128       128       1     1
        TESTVIEW.C      1024      1024       8     1
        TESTWILD.C       896       896       7     1
+        TESTF.BAK       768       768       6     1
        TEST9511.C      4992      4992      39     5
-      TESTVER.COM     13952     13952     109    14
+      TESTVER.COM     17024     17024     133    17
          TEST.DAT         7         7       1     1
      TESTBIOS.COM     13824     13824     108    14
      TESTFILE.COM     13696     13696     107    14
@@ -708,14 +776,19 @@ argc = 68
      TESTWILD.COM     13184     13184     103    13
      TESTOVR2.OBJ       256       256       2     1
      TESTOVRX.OBJ      2944      2944      23     3
-      TEST280.LOG     25088     25088     196    25
-     TEST-OPT.AS2      1311      1311      11     2
-         TEST.SUB       896       896       7     1
-      TEST280.SUB      1024      1024       8     1
-     TEST-OPT.AS3      1214      1214      10     2
      TESTOVR1.OBJ       256       256       2     1
+         TEST.BAK       896       896       7     1
+      TEST280.LOG     25344     25344     198    25
+     TEST-OPT.AS2      1311      1311      11     2
+      TEST280.SUB      1152      1152       9     2
+         TEST.SUB       896       896       7     1
+     TEST-OPT.AS3      1214      1214      10     2
+        TESTVER.C      2048      2048      16     2
      TEST9511.OBJ     14464     14464     113    15
      TEST9511.COM         0         0       0     0
+     TESTVERF.COM     17024     17024     133    17
+        TESTF.COM     16512     16512     129    17
+          TESTF.C       768       768       6     1
 
 10E>; All tests completed
 10E>put console to console

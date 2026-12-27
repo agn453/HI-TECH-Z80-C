@@ -3,7 +3,8 @@ put console output to file test.log [system]
 date
 ; Compile all tests
 c -v -o filesize.c
-c -v -o testver.c
+c -v -o testver.c -lf
+c -v -o testf.c -lf
 c -v -o testio.c
 c -v -o testuid.c
 c -v -o teststr.c
@@ -22,6 +23,7 @@ c -y -o -v testovr1.c testovrx.sym
 c -a -v -o testhell.c
 c -v -o testpr.c
 testver
+testf
 era testio.sta
 era testio.out
 era testio.err

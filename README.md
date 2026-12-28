@@ -1949,7 +1949,7 @@ issues that could cause an ```undefined symbol:``` error during linking.
 
 The floating-point library routine ```ftol()``` (used for casting a ```float```
 to an ```int```, ```long``` or ```char```) has been changed to truncate the
-fractional part rather than round it up.  This alters the bahaviour to be
+fractional part rather than round it up.  This alters the behaviour to be
 consistent with modern C implementations.  It is a fix for issue #59 raised
 by @joliverosh.
 
@@ -1961,7 +1961,7 @@ for the Z280) as well as the source
 [float/FTOL.AS](https://raw.githubusercontent.com/agn453/HI-TECH-Z80-C/master/float/FTOL.AS).
 
 The change should have minimal impact - but should you wish to revert to the
-old rounding behaviour - you can edit the float/FTOL.AS source changing the
+old rounding behaviour then you can edit the float/FTOL.AS source changing the
 ROUND equate to ```true```, then assemble and replace the module in LIBF.LIB.
 
 

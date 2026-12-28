@@ -19,6 +19,14 @@ int	c;
 	putc(c, ffile);
 }
 
+/* _pnum() gives hex digits as A-F; %x wants a-f */
+static
+lputc(c)
+int	c;
+{
+	pputc(c >= 'A' ? c + ('a' - 'A') : c);
+}
+
 static char *
 icvt(cp)
 register char *	cp;
@@ -150,7 +158,7 @@ dostring:
 				left = width;
 				width = 0;
 			}
-			if(isupper(c))
+			if(isupper(c) && c != 'X')	/* %D %O %U are long */
 				len = sizeof(long)/sizeof *a;
 			if(prec < 0)
 				prec = 0;
@@ -158,7 +166,7 @@ dostring:
 				width = _fnum(*(double *)a, prec, width, sign, pputc);
 				a += sizeof(double)/sizeof(*a);
 			} else {
-				width = _pnum((len == sizeof(int)/sizeof *a ? (sign ? (long)*a : (unsigned long)*a) : *(long *)a), prec, width, sign, base, pputc);
+				width = _pnum((len == sizeof(int)/sizeof *a ? (sign ? (long)*a : (unsigned long)*a) : *(long *)a), prec, width, sign, base, c == 'x' ? lputc : pputc);
 				a += len;
 			}
 			while(left-- > width)

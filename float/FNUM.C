@@ -14,7 +14,8 @@ extern int	abs(int);
 
 _fnum(val, prec, width, efmt, pputc)
 double	val;
-char	width, prec, efmt;
+int	width, prec;
+	char	efmt;
 void (*	pputc)();
 {
 	register char *	cp, * xp;

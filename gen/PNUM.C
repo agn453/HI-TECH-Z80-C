@@ -9,10 +9,10 @@ unsigned long	i;
 unsigned char	base;
 void	(*pputch)();
 unsigned char	s;
-char	f, w;
+int	f, w;
 {
 	register char *	cp;
-	unsigned char	fw;
+	int	fw;
 	char		buf[NDIG];
 
 	if(f > NDIG)
